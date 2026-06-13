@@ -1,0 +1,46 @@
+input: |
+  Index: text.txt
+  ===================================================================
+  --- text.txt	(revision 6)
+  +++ text.txt	(working copy)
+  @@ -1,7 +1,5 @@
+  -This part of the
+  -document has stayed the
+  -same from version to
+  -version.  It shouldn't
+  +This is an important
+  +notice! It shouldn't
+   be shown if it doesn't
+   change.  Otherwise, that
+   would not be helping to
+output:
+  oldFile:
+    name: text.txt
+    timestamp: (revision 6)
+  newFile:
+    name: text.txt
+    timestamp: (working copy)
+  hunks:
+    - oldStart: 1
+      oldLength: 7
+      newStart: 1
+      newLength: 5
+      changes:
+        - kind: deletion
+          text: This part of the
+        - kind: deletion
+          text: document has stayed the
+        - kind: deletion
+          text: same from version to
+        - kind: deletion
+          text: version.  It shouldn't
+        - kind: insertion
+          text: This is an important
+        - kind: insertion
+          text: notice! It shouldn't
+        - kind: context
+          text: be shown if it doesn't
+        - kind: context
+          text: change.  Otherwise, that
+        - kind: context
+          text: would not be helping to

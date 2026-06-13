@@ -1,0 +1,12 @@
+source: |
+  line 1
+  line 3
+diff: |
+  --- a/file.txt
+  +++ b/file.txt
+  @@ -1,0 +2 @@
+  +line 2
+merged: |
+  line 1
+  line 2
+  line 3

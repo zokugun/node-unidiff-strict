@@ -1,0 +1,45 @@
+input: |
+  diff -r 514fc757521e lib/parsers.coffee
+  --- a/lib/parsers.coffee	Thu Jul 09 00:56:36 2015 +0200
+  +++ b/lib/parsers.coffee	Fri Jul 10 16:23:43 2015 +0200
+  @@ -43,6 +43,9 @@
+               files[file] = { added: added, deleted: deleted }
+           files
+
+  +    diff: (out) ->
+  +        files = {}
+  +
+   module.exports = Parsers
+
+   module.exports.version = (out) ->
+output:
+  oldFile:
+    name: a/lib/parsers.coffee
+    timestamp: Thu Jul 09 00:56:36 2015 +0200
+  newFile:
+    name: b/lib/parsers.coffee
+    timestamp: Fri Jul 10 16:23:43 2015 +0200
+  hunks:
+    - oldStart: 43
+      oldLength: 6
+      newStart: 43
+      newLength: 9
+      changes:
+        - kind: context
+          text: "            files[file] = { added: added, deleted: deleted }"
+        - kind: context
+          text: "        files"
+        - kind: context
+          text: ""
+        - kind: insertion
+          text: "    diff: (out) ->"
+        - kind: insertion
+          text: "        files = {}"
+        - kind: insertion
+          text: ""
+        - kind: context
+          text: module.exports = Parsers
+        - kind: context
+          text: ""
+        - kind: context
+          text: module.exports.version = (out) ->

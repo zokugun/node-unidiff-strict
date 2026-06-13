@@ -1,0 +1,33 @@
+source: |
+  function setup() {
+      console.log("Initializing part 1...");
+      // init
+  }
+  
+  // User added a new function here, breaking the hunk's contiguity
+  function helper() {
+      return true;
+  }
+  
+  function tearDown() {
+      console.log("Tearing down part 3...");
+      // teardown
+  }
+diff: |
+  --- a/file.js
+  +++ b/file.js
+  @@ -1,9 +1,9 @@
+   function setup() {
+  -    console.log("Initializing part 1...");
+  -    // init
+  +    console.log("Initializing part 1... DONE");
+  +    // initialize
+   }
+   
+   function tearDown() {
+  -    console.log("Tearing down part 3...");
+  -    // teardown
+  +    console.log("Tearing down part 3... DONE");
+  +    // deinitialize
+   }
+error: Unified diff mismatch at source line 6.

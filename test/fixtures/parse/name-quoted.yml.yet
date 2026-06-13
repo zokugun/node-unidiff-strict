@@ -1,0 +1,21 @@
+input: |
+  --- "a/file \\"space\\""
+  +++ "b/file \\"space\\""
+  @@ -1 +1 @@
+  -test
+  +test\n1234
+output:
+  oldFile:
+    name: 'a/file "space"'
+  newFile:
+    name: 'b/file "space"'
+  hunks:
+    - oldStart: 1
+      oldLength: 1
+      newStart: 1
+      newLength: 1
+      changes:
+        - kind: deletion
+          text: test
+        - kind: insertion
+          text: test\n1234

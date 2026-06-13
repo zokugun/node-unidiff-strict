@@ -1,0 +1,23 @@
+input: |
+  --- a/file1
+  +++ b/file1
+  @@ -1,1 +1,1 @@
+  - line1
+  \\ No newline at end of file
+  + line2
+  \\ No newline at end of file
+output:
+  oldFile:
+    name: a/file1
+  newFile:
+    name: b/file1
+  hunks:
+    - oldStart: 1
+      oldLength: 1
+      newStart: 1
+      newLength: 1
+      changes:
+        - kind: deletion
+          text: " line1"
+        - kind: insertion
+          text: " line2"

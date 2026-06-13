@@ -1,0 +1,20 @@
+source: |
+  function partA() {
+      // some code A
+  }
+  function partB() {
+      // completely different code B
+  }
+diff: |
+  --- a/file.js
+  +++ b/file.js
+  @@ -1,6 +1,6 @@
+   function partA() {
+  -    // some code A
+  +    // new code A
+   }
+   function partB() {
+  -    // some code B
+  +    // new code B
+   }
+error: Unified diff mismatch at source line 5.

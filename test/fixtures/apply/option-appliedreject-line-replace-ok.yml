@@ -1,0 +1,29 @@
+source: |
+  name: "CI - Master: Build & Lint"
+
+  on:
+    push:
+      branches:
+        - master
+      paths-ignore:
+        - "**/*.md"
+diff: |
+  @@ -1,4 +1,4 @@
+  -name: "CI - Master: Build & Lint"
+  +name: "CI - Master: Build, Test & Lint"
+   
+   on:
+     push:
+merged: |
+  name: "CI - Master: Build, Test & Lint"
+
+  on:
+    push:
+      branches:
+        - master
+      paths-ignore:
+        - "**/*.md"
+options:
+  ignorePreviouslyApplied: true
+  reject: true
+reject:

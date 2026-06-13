@@ -1,0 +1,11 @@
+input: |
+  diff --git a/file b/file
+  old mode 100644
+  new mode 100755
+  index 123..456
+  --- a/file
+  +++ b/file
+  @@ -1,2 +1,2 @@
+  - line1
+  + line2
+error: "Malformed unified diff: no hunk found."

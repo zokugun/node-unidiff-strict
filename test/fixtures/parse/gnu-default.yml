@@ -1,0 +1,68 @@
+input: |
+  --- lao	2002-02-21 23:30:39.942229878 -0800
+  +++ tzu	2002-02-21 23:30:50.442260588 -0800
+  @@ -1,7 +1,6 @@
+  -The Way that can be told of is not the eternal Way;
+  -The name that can be named is not the eternal name.
+   The Nameless is the origin of Heaven and Earth;
+  -The Named is the mother of all things.
+  +The named is the mother of all things.
+  +
+   Therefore let there always be non-being,
+     so we may see their subtlety,
+   And let there always be being,
+  @@ -9,3 +8,6 @@
+   The two are the same,
+   But after they are produced,
+     they have different names.
+  +They both may be called deep and profound.
+  +Deeper and more profound,
+  +The door of all subtleties!
+output:
+  oldFile:
+    name: lao
+    timestamp: 2002-02-21 23:30:39.942229878 -0800
+  newFile:
+    name: tzu
+    timestamp: 2002-02-21 23:30:50.442260588 -0800
+  hunks:
+    - oldStart: 1
+      oldLength: 7
+      newStart: 1
+      newLength: 6
+      changes:
+        - kind: deletion
+          text: The Way that can be told of is not the eternal Way;
+        - kind: deletion
+          text: The name that can be named is not the eternal name.
+        - kind: context
+          text: The Nameless is the origin of Heaven and Earth;
+        - kind: deletion
+          text: The Named is the mother of all things.
+        - kind: insertion
+          text: The named is the mother of all things.
+        - kind: insertion
+          text: ""
+        - kind: context
+          text: Therefore let there always be non-being,
+        - kind: context
+          text: "  so we may see their subtlety,"
+        - kind: context
+          text: And let there always be being,
+    - oldStart: 9
+      oldLength: 3
+      newStart: 8
+      newLength: 6
+      changes:
+        - kind: context
+          text: The two are the same,
+        - kind: context
+          text: But after they are produced,
+        - kind: context
+          text: "  they have different names."
+        - kind: insertion
+          text: They both may be called deep and profound.
+        - kind: insertion
+          text: Deeper and more profound,
+        - kind: insertion
+          text: The door of all subtleties!

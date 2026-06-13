@@ -1,0 +1,42 @@
+input: |
+  Index: file.txt
+  ===================================================================
+  --- file.txt\t(revision 1)
+  +++ file.txt\t(working copy)
+  @@ -1,3 +1,4 @@
+   alpha
+  +beta
+   gamma
+   delta
+
+  Property changes on: file.txt
+  ___________________________________________________________________
+  Added: svn:eol-style
+  ## -0,0 +1 ##
+  +native
+  Index: other.txt
+  ===================================================================
+  --- other.txt\t(revision 1)
+  +++ other.txt\t(working copy)
+  @@ -1 +1 @@
+  -old
+  +new
+output:
+  oldFile:
+    name: file.txt\t(revision 1)
+  newFile:
+    name: file.txt\t(working copy)
+  hunks:
+    - oldStart: 1
+      oldLength: 3
+      newStart: 1
+      newLength: 4
+      changes:
+        - kind: context
+          text: alpha
+        - kind: insertion
+          text: beta
+        - kind: context
+          text: gamma
+        - kind: context
+          text: delta

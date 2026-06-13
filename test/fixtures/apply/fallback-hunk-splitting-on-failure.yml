@@ -1,0 +1,38 @@
+source: |
+  import { readFile } from 'fs';
+  import { Logger } from './logger';
+  
+  const logger = new Logger();
+  
+  async function processFile(filePath: string) {
+    try {
+      const data = await readFile(filePath, 'utf8');
+      logger.info('File read successfully');
+      return data;
+    } catch (error) {
+      logger.error('Failed to read file:', error);
+      throw error;
+    }
+  }
+diff: |
+  --- a/file.ts
+  +++ b/file.ts
+  @@ -1,15 +1,15 @@
+   import { readFile } from 'fs';
+  -import { Logger } from './logger';
+  +import { Logger } from './utils/logger';
+   
+   const logger = new Logger(); // This context line is correct
+   
+   async function processFile(filePath: string) { // This context line is also correct
+     try {
+       const data = await readFile(filePath, 'utf8');
+  -    logger.info('File read successfully');
+  +    logger.info(`File ${filePath} read successfully`);
+       return data;
+     } catch (error) {
+       logger.error('Failed to read file:', error);
+       throw error;
+     }
+   }
+error: Unified diff mismatch at source line 4.

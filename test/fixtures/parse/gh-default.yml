@@ -1,0 +1,15 @@
+input: |
+  @@ -1 +1 @@
+  -hello world
+  +hello universe
+output:
+  hunks:
+    - oldStart: 1
+      oldLength: 1
+      newStart: 1
+      newLength: 1
+      changes:
+        - kind: deletion
+          text: hello world
+        - kind: insertion
+          text: hello universe

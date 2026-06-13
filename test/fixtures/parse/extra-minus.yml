@@ -1,0 +1,26 @@
+input: |
+  diff --git a/file1 b/file1
+  index 123..456 789
+  --- a/file1
+  +++ b/file1
+  @@ -1,2 +1,1 @@
+  - line11
+  --- line12
+  + line21
+output:
+  oldFile:
+    name: a/file1
+  newFile:
+    name: b/file1
+  hunks:
+    - oldStart: 1
+      oldLength: 2
+      newStart: 1
+      newLength: 1
+      changes:
+        - kind: deletion
+          text: " line11"
+        - kind: deletion
+          text: -- line12
+        - kind: insertion
+          text: " line21"

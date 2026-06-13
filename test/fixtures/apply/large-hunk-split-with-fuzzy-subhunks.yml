@@ -1,0 +1,43 @@
+source: |
+  // Block A
+  function blockA() {
+      console.log("A");
+  }
+
+  // User edit here, broke the hunk
+  console.log("user edit 1");
+
+  // Block B - slightly modified by user
+  function blockB() { // user comment
+      console.log("B");
+  }
+
+  // User edit here, broke the hunk again
+  console.log("user edit 2");
+
+  // Block C
+  function blockC() {
+      console.log("C");
+  }
+diff: |
+  --- a/file.js
+  +++ b/file.js
+  @@ -1,14 +1,14 @@
+   // Block A
+   function blockA() {
+  -    console.log("A");
+  +    console.log("A modified");
+   }
+   
+   // Block B
+   function blockB() {
+  -    console.log("B");
+  +    console.log("B modified");
+   }
+   
+   // Block C
+   function blockC() {
+  -    console.log("C");
+  +    console.log("C modified");
+   }
+error: Unified diff mismatch at source line 6.

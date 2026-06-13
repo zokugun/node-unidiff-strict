@@ -1,0 +1,28 @@
+source: |
+  function partA() {
+      // original A content
+      // another line in A
+  }
+
+  // User added this function, breaking the hunk
+  function partB_user_added() {}
+
+  // User also modified this part slightly
+  function partC_modified_by_user() { // modified
+      // original C content
+  }
+diff: |
+  --- a/file.js
+  +++ b/file.js
+  @@ -1,7 +1,7 @@
+   function partA() {
+  -    // original A content
+  -    // another line in A
+  +    // updated A content
+   }
+   
+   function partC() {
+  -    // original C content
+  +    // updated C content
+   }
+error: "Unified diff mismatch at source line 6."

@@ -1,0 +1,16 @@
+source: |
+  function test() {
+  return 1;
+  }
+diff: |
+  --- a/file.js
+  +++ b/file.js
+  @@ -1,3 +1,3 @@
+   function test() {
+  -return 1;
+  +  return 1;
+   }
+merged: |
+  function test() {
+    return 1;
+  }

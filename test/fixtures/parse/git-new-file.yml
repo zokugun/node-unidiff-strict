@@ -1,0 +1,10 @@
+input: |
+  diff --git a/test b/test
+  new file mode 100644
+  index 0000000..db81be4
+  --- /dev/null
+  +++ b/test
+  @@ -0,0 +1,2 @@
+  +line1
+  +line2
+error: "Malformed unified diff: no hunk found."

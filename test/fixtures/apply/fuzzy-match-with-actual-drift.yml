@@ -1,0 +1,21 @@
+source: |
+  // User added a comment here
+  class MyComponent extends React.Component {
+    render() {
+      const { value } = this.props;
+      // And another comment here
+      return <div>{value}</div>;
+    }
+  }
+diff: |
+  --- a/component.jsx
+  +++ b/component.jsx
+  @@ -2,6 +2,6 @@
+   class MyComponent extends React.Component {
+     render() {
+       const { value } = this.props;
+  -    return <div>{value}</div>;
+  +    return <p>{value}</p>;
+     }
+   }
+error: Unified diff mismatch at source line 5.

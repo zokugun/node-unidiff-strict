@@ -1,0 +1,35 @@
+input: |
+  diff -u -r old/file1.txt new/file1.txt
+  --- old/file1.txt\t2026-01-01
+  +++ new/file1.txt\t2026-01-01
+  @@ -1,2 +1,3 @@
+   alpha
+   beta
+  +gamma
+  Only in old: removed.txt
+  Only in new: added.txt
+  diff -u -r old/file2.txt new/file2.txt
+  --- old/file2.txt\t2026-01-01
+  +++ new/file2.txt\t2026-01-01
+  @@ -1,3 +1,3 @@
+   one
+  -two
+  +TWO
+   three
+output:
+  oldFile:
+    name: old/file1.txt\t2026-01-01
+  newFile:
+    name: new/file1.txt\t2026-01-01
+  hunks:
+    - oldStart: 1
+      oldLength: 2
+      newStart: 1
+      newLength: 3
+      changes:
+        - kind: context
+          text: alpha
+        - kind: context
+          text: beta
+        - kind: insertion
+          text: gamma

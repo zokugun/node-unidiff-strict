@@ -1,0 +1,18 @@
+source: |
+  // Calculations
+  const x = 1;
+  const y = -2;
+  const z = x + y;
+diff: |
+  --- a/file.js
+  +++ b/file.js
+  @@ -2,3 +2,3 @@
+   const x = 1;
+   const y = -2;
+  -const z = x + y;
+  +const z = x - y; // Change sign
+merged: |
+  // Calculations
+  const x = 1;
+  const y = -2;
+  const z = x - y; // Change sign

@@ -1,0 +1,24 @@
+source: |
+  function add(a, b) {
+    return a + b;
+  }
+
+  function multiply(a, b) {
+    return a + b;  // Bug here
+  }
+diff: |
+  --- a/math.js
+  +++ b/math.js
+  @@ -5,3 +5,3 @@
+   function multiply(a, b) {
+  -  return a + b;  // Bug here
+  +  return a * b;
+   }
+merged: |
+  function add(a, b) {
+    return a + b;
+  }
+
+  function multiply(a, b) {
+    return a * b;
+  }

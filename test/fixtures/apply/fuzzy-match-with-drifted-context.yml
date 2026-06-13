@@ -1,0 +1,40 @@
+source: |
+  // SPDX-License-Identifier: MIT
+  pragma solidity ^0.8.20;
+
+  contract SimpleStore {
+      uint256 private _value; // The value stored
+
+      function setValue(uint256 value) public {
+          _value = value;
+      }
+  }
+diff: |
+  --- a/SimpleStore.sol
+  +++ b/SimpleStore.sol
+  @@ -3,6 +3,10 @@
+   
+   contract SimpleStore {
+       uint256 private _value; // The value stored
+  +
+  +    function getValue() public view returns (uint256) {
+  +        return _value;
+  +    }
+   
+       function setValue(uint256 value) public {
+           _value = value;
+merged: |
+  // SPDX-License-Identifier: MIT
+  pragma solidity ^0.8.20;
+
+  contract SimpleStore {
+      uint256 private _value; // The value stored
+
+      function getValue() public view returns (uint256) {
+          return _value;
+      }
+
+      function setValue(uint256 value) public {
+          _value = value;
+      }
+  }

@@ -1,0 +1,23 @@
+input: |
+  Copied: trunk/relish.txt (from rev 39, trunk/vendors/deli/pickle.txt)
+  ===================================================================
+  --- trunk/vendors/deli/pickle.txt	2013-01-29 20:39:17 UTC (rev 39)
+  +++ trunk/relish.txt	2013-01-29 20:47:40 UTC (rev 3)
+  @@ -1 +1 @@
+  -Pickles are mostly made from cucumbers.
+  +Pickle relish is mostly made from cucumbers.
+
+  Deleted: trunk/vendors/deli/pickle.txt
+  ===================================================================
+  --- trunk/vendors/deli/pickle.txt	(rev 39)
+  +++ trunk/vendors/deli/pickle.txt	2013-01-29 20:39:17 UTC (rev 40)
+  @@ -1 +0,0 @@
+  -Pickles are mostly made from cucumbers.
+
+  Modified: trunk/vendors/deli/logo.jpg
+  ===================================================================
+  (Binary files differ)
+
+  Added: trunk/vendors/deli/soda.txt
+  ==============================================================================
+error: "Malformed unified diff: no hunk found."
