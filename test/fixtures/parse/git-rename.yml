@@ -3,4 +3,4 @@ input: |
   similarity index 100%
   rename from "file1"
   rename to "file2"
-error: "Malformed unified diff: no hunk found."
+error: "Malformed unidiff: no hunk found."

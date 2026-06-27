@@ -45,7 +45,7 @@ export function skipHunk(match: RegExpExecArray, iterator: MemoryIterator<string
 			}
 
 			default: {
-				return err(`Malformed unified diff: unsupported hunk marker '${marker}' (${iterator.countIteration() + 1}).`);
+				return err(`Malformed unidiff: unsupported hunk marker '${marker}' (${iterator.countIteration() + 1}).`);
 			}
 		}
 

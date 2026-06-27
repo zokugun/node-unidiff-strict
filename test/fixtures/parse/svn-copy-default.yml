@@ -19,4 +19,4 @@ input: |
 
   Added: trunk/vendors/deli/soda.txt
   ===================================================================
-error: "Malformed unified diff: no hunk found."
+error: "Malformed unidiff: no hunk found."

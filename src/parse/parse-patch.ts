@@ -1,5 +1,5 @@
 import { type DResult, err, ok } from '@zokugun/xtry';
-import { type Hunk, type UniDiff } from '../types.js';
+import { type Hunk, type Unidiff } from '../types.js';
 import { type MemoryIterator } from '../utils/memory-iterator.js';
 import { parseFile } from './parse-file.js';
 import { parseHunk } from './parse-hunk.js';
@@ -9,8 +9,8 @@ const ACTION_INDEX_REGEX = /^(?:inde |Index:) /;
 const ACTION_OTHER_REGEX = /^(?:(?:deleted file|new file|new mode|old mode|rename|similarity|Only in)|(?:Added|Copied|Deleted|Modified):) /;
 const HUNK_HEADER_REGEX = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/;
 
-export function parsePatch(iterator: MemoryIterator<string>): DResult<UniDiff> {
-	const diff: Partial<UniDiff> = {};
+export function parsePatch(iterator: MemoryIterator<string>): DResult<Unidiff> {
+	const diff: Partial<Unidiff> = {};
 	const hunks: Hunk[] = [];
 
 	let commandLine = false;
@@ -96,10 +96,10 @@ export function parsePatch(iterator: MemoryIterator<string>): DResult<UniDiff> {
 	}
 
 	if(hunks.length === 0) {
-		return err('Malformed unified diff: no hunk found.');
+		return err('Malformed unidiff: no hunk found.');
 	}
 
 	diff.hunks = hunks;
 
-	return ok(diff as UniDiff);
+	return ok(diff as Unidiff);
 }

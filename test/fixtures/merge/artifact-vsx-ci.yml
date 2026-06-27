@@ -1,0 +1,53 @@
+input:
+  - |
+    --- a/.github/workflows/ci-master.yml
+    +++ b/.github/workflows/ci-master.yml
+    @@ -1,4 +1,4 @@
+    -name: "CI - Master: Build & Lint"
+    +name: "CI - Master: Build, Test & Lint"
+     
+     on:
+       push:
+    @@ -37,6 +37,10 @@ jobs:
+             run: |
+               npm run build
+     
+    +      - name: Test
+    +        run: |
+    +          npm run test
+    +
+           - name: Lint code
+             run: |
+               npm run lint:all
+  - |
+    --- a/.github/workflows/ci-master.yml
+    +++ b/.github/workflows/ci-master.yml
+    @@ -39,7 +39,7 @@ jobs:
+     
+           - name: Test
+             run: |
+    -          npm run test
+    +          xvfb-run -a npm run test
+     
+           - name: Lint code
+             run: |
+output: |
+  --- a/.github/workflows/ci-master.yml
+  +++ b/.github/workflows/ci-master.yml
+  @@ -1,4 +1,4 @@
+  -name: "CI - Master: Build & Lint"
+  +name: "CI - Master: Build, Test & Lint"
+   
+   on:
+     push:
+  @@ -37,6 +37,10 @@ jobs:
+           run: |
+             npm run build
+   
+  +      - name: Test
+  +        run: |
+  +          xvfb-run -a npm run test
+  +
+         - name: Lint code
+           run: |
+             npm run lint:all

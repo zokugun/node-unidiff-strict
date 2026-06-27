@@ -18,7 +18,7 @@ export type File = {
 	timestamp?: string;
 };
 
-export type UniDiff = {
+export type Unidiff = {
 	hunks: Hunk[];
 	newFile?: File;
 	oldFile?: File;

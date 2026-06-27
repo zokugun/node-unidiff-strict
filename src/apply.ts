@@ -4,21 +4,21 @@ import { applyHunk } from './apply/apply-hunk.js';
 import { matchesAt } from './apply/matches-at.js';
 import { toRejectedHunk } from './apply/to-rejected-hunk.js';
 import { parseUnidiff } from './parse.js';
-import type { Change, Hunk, UniDiff } from './types.js';
+import type { Change, Hunk, Unidiff } from './types.js';
 
 export type ApplyUnidiffOptions = {
 	ignorePreviouslyApplied?: boolean;
 	reject?: boolean;
 };
 
-export function applyUnidiff(source: string, diff: string | UniDiff, options?: ApplyUnidiffOptions & { reject?: false }): DResult<string>;
-export function applyUnidiff(source: string, diff: string | UniDiff, options: ApplyUnidiffOptions & { reject: true }): DResult<{ output: string; reject: string }>;
-export function applyUnidiff(source: string, diff: string | UniDiff, options?: ApplyUnidiffOptions): DResult<string | { output: string; reject: string }>;
-export function applyUnidiff(source: string, diff: string | UniDiff, options: ApplyUnidiffOptions = {}): DResult<string | { output: string; reject: string }> {
+export function applyUnidiff(source: string, diff: string | Unidiff, options?: ApplyUnidiffOptions & { reject?: false }): DResult<string>;
+export function applyUnidiff(source: string, diff: string | Unidiff, options: ApplyUnidiffOptions & { reject: true }): DResult<{ output: string; reject: string }>;
+export function applyUnidiff(source: string, diff: string | Unidiff, options?: ApplyUnidiffOptions): DResult<string | { output: string; reject: string }>;
+export function applyUnidiff(source: string, diff: string | Unidiff, options: ApplyUnidiffOptions = {}): DResult<string | { output: string; reject: string }> {
 	options.ignorePreviouslyApplied ??= false;
 	options.reject ??= false;
 
-	let unidiff: UniDiff;
+	let unidiff: Unidiff;
 
 	if(typeof diff === 'string') {
 		const result = parseUnidiff(diff);
@@ -47,7 +47,7 @@ export function applyUnidiff(source: string, diff: string | UniDiff, options: Ap
 		const target = Math.max(0, (hunk.oldStart - 1) + sourceOffset);
 
 		if(target < sourceCursor) {
-			return err(`Malformed unified diff: overlapping hunks around line ${hunk.oldStart}.`);
+			return err(`Malformed unidiff: overlapping hunks around line ${hunk.oldStart}.`);
 		}
 
 		const oldChanges: Change[] = [];

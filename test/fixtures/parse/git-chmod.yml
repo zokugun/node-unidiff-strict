@@ -8,4 +8,4 @@ input: |
   @@ -1,2 +1,2 @@
   - line1
   + line2
-error: "Malformed unified diff: no hunk found."
+error: "Malformed unidiff: no hunk found."

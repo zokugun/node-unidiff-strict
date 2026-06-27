@@ -1,0 +1,12 @@
+input:
+  - |
+    --- a/file
+    +++ b/file
+    @@ -1,1 +1,1 @@
+     a
+  - |
+    --- x/file
+    +++ y/file
+    @@ -2,1 +2,1 @@
+     b
+error: "Malformed unidiff merge: file metadata mismatch at diff 2."

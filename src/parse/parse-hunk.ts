@@ -67,7 +67,7 @@ export function parseHunk(match: RegExpExecArray, iterator: MemoryIterator<strin
 			}
 
 			default: {
-				return err(`Malformed unified diff: unsupported hunk marker '${marker}' (${iterator.countIteration() + 1}).`);
+				return err(`Malformed unidiff: unsupported hunk marker '${marker}' (${iterator.countIteration() + 1}).`);
 			}
 		}
 

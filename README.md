@@ -46,8 +46,10 @@ console.log('rejects:', res.value.reject);
 API reference
 -------------
 
-- `parseUnidiff(source: string): Result<UniDiff, string>`: Parse a unified-diff string into a `UniDiff` structure.
-- `applyUnidiff(source: string, diff: string | UniDiff, options: ApplyUnidiffOptions): Result<string | { output: string; reject: string }, string>`: Apply a `diff` (string or `UniDiff`) to `source`. Returns either the patched string or an object `{ output, reject }` when `options.reject` is true.
+- `applyUnidiff(source: string, diff: string | Unidiff, options: ApplyUnidiffOptions): Result<string | { output: string; reject: string }, string>`: Apply a `diff` (string or `Unidiff`) to `source`. Returns either the patched string or an object `{ output, reject }` when `options.reject` is true.
+- `mergeUnidiff(diffs: Array<Unidiff | string>): DResult<Unidiff>`: Merge several unified-diffs into a single `Unidiff` structure.
+- `parseUnidiff(source: string): Result<Unidiff, string>`: Returns a `Unidiff` structure from a unified-diff string.
+- `stringifyUnidiff(diff: Unidiff): string`: Returns a unified-diff string from a `Unidiff` structure.
 
 ```typescript
 type ApplyUnidiffOptions = {
@@ -55,7 +57,7 @@ type ApplyUnidiffOptions = {
 	reject?: boolean;
 };
 
-type UniDiff = {
+type Unidiff = {
 	hunks: Hunk[];
 	newFile?: File;
 	oldFile?: File;

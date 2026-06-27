@@ -1,0 +1,19 @@
+input:
+  oldFile:
+    name: a/file
+  newFile:
+    name: b/file
+  hunks:
+    - oldStart: 1
+      oldLength: 0
+      newStart: 1
+      newLength: 1
+      changes:
+        - kind: insertion
+          text: x
+
+output: |
+  --- a/file
+  +++ b/file
+  @@ -0,0 +1,1 @@
+  +x

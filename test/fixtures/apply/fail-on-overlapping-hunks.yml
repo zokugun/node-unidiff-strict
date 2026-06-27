@@ -17,4 +17,4 @@ diff: |
   -line3
   -line4
   +modified3and4
-error: "Malformed unified diff: overlapping hunks around line 2."
+error: "Malformed unidiff: overlapping hunks around line 2."
